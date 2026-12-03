@@ -14,7 +14,6 @@ else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
 from ._enums import *
-from .vpc_cni_addon import VpcCniAddon
 import pulumi_aws
 import pulumi_kubernetes
 
@@ -1549,7 +1548,7 @@ class CoreDataArgsDict(TypedDict):
     """
     A map of tags assigned to the EKS cluster.
     """
-    vpc_cni: NotRequired[pulumi.Input[Optional['VpcCniAddon']]]
+    vpc_cni: NotRequired[pulumi.Input[Optional['_vpc_cni_addon.VpcCniAddon']]]
     """
     The VPC CNI for the cluster.
     """
@@ -1578,7 +1577,7 @@ class CoreDataArgs:
                  public_subnet_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  storage_classes: pulumi.Input[Optional[Mapping[str, pulumi.Input['pulumi_kubernetes.storage.v1.StorageClass']]]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 vpc_cni: pulumi.Input[Optional['VpcCniAddon']] = None):
+                 vpc_cni: pulumi.Input[Optional['_vpc_cni_addon.VpcCniAddon']] = None):
         """
         Defines the core set of data associated with an EKS cluster, including the network in which it runs.
 
@@ -1596,7 +1595,7 @@ class CoreDataArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] public_subnet_ids: List of subnet IDs for the public subnets.
         :param pulumi.Input[Mapping[str, pulumi.Input['pulumi_kubernetes.storage.v1.StorageClass']]] storage_classes: The storage class used for persistent storage by the cluster.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags assigned to the EKS cluster.
-        :param pulumi.Input['VpcCniAddon'] vpc_cni: The VPC CNI for the cluster.
+        :param pulumi.Input['_vpc_cni_addon.VpcCniAddon'] vpc_cni: The VPC CNI for the cluster.
         """
         pulumi.set(__self__, "cluster", cluster)
         pulumi.set(__self__, "cluster_iam_role", cluster_iam_role)
@@ -1868,14 +1867,14 @@ class CoreDataArgs:
 
     @_builtins.property
     @pulumi.getter(name="vpcCni")
-    def vpc_cni(self) -> pulumi.Input[Optional['VpcCniAddon']]:
+    def vpc_cni(self) -> pulumi.Input[Optional['_vpc_cni_addon.VpcCniAddon']]:
         """
         The VPC CNI for the cluster.
         """
         return pulumi.get(self, "vpc_cni")
 
     @vpc_cni.setter
-    def vpc_cni(self, value: pulumi.Input[Optional['VpcCniAddon']]):
+    def vpc_cni(self, value: pulumi.Input[Optional['_vpc_cni_addon.VpcCniAddon']]):
         pulumi.set(self, "vpc_cni", value)
 
 
@@ -3404,3 +3403,4 @@ class VpcCniOptionsArgs:
         pulumi.set(self, "warm_prefix_target", value)
 
 
+from . import vpc_cni_addon as _vpc_cni_addon
