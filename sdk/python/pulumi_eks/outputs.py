@@ -15,7 +15,6 @@ else:
 from . import _utilities
 from . import outputs
 from ._enums import *
-from .vpc_cni_addon import VpcCniAddon
 import pulumi_aws
 import pulumi_kubernetes
 
@@ -1037,7 +1036,7 @@ class CoreData(dict):
                  public_subnet_ids: Optional[Sequence[_builtins.str]] = None,
                  storage_classes: Optional[Mapping[str, 'pulumi_kubernetes.storage.v1.StorageClass']] = None,
                  tags: Optional[Mapping[str, _builtins.str]] = None,
-                 vpc_cni: Optional['VpcCniAddon'] = None):
+                 vpc_cni: Optional['_vpc_cni_addon.VpcCniAddon'] = None):
         """
         Defines the core set of data associated with an EKS cluster, including the network in which it runs.
 
@@ -1055,7 +1054,7 @@ class CoreData(dict):
         :param Sequence[_builtins.str] public_subnet_ids: List of subnet IDs for the public subnets.
         :param Mapping[str, 'pulumi_kubernetes.storage.v1.StorageClass'] storage_classes: The storage class used for persistent storage by the cluster.
         :param Mapping[str, _builtins.str] tags: A map of tags assigned to the EKS cluster.
-        :param 'VpcCniAddon' vpc_cni: The VPC CNI for the cluster.
+        :param '_vpc_cni_addon.VpcCniAddon' vpc_cni: The VPC CNI for the cluster.
         """
         pulumi.set(__self__, "cluster", cluster)
         pulumi.set(__self__, "cluster_iam_role", cluster_iam_role)
@@ -1243,7 +1242,7 @@ class CoreData(dict):
 
     @_builtins.property
     @pulumi.getter(name="vpcCni")
-    def vpc_cni(self) -> Optional['VpcCniAddon']:
+    def vpc_cni(self) -> Optional['_vpc_cni_addon.VpcCniAddon']:
         """
         The VPC CNI for the cluster.
         """
@@ -1405,3 +1404,4 @@ class Taint(dict):
         return pulumi.get(self, "value")
 
 
+from . import vpc_cni_addon as _vpc_cni_addon

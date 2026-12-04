@@ -5,7 +5,7 @@
         "@types/node": "^22"
     },
     "dependencies": {
-        "@pulumi/pulumi": "3.261.0",
+        "@pulumi/pulumi": "3.279.0",
         "@pulumi/eks": "latest"
     }
 }

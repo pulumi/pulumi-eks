@@ -215,12 +215,12 @@ const managedNodeGroupBottlerocket = eks.createManagedNodeGroup("bottlerocket-mn
   nodeRole: role,
 });
 
-// Create a Bottlerocket node group with GPU support (it's the cheapest GPU instance type)
+// Create a Bottlerocket node group with GPU support
 const managedNodeGroupBottlerocketGpu = eks.createManagedNodeGroup("bottlerocket-mng-gpu", {
   ...baseConfig,
   cluster: cluster,
   operatingSystem: eks.OperatingSystem.Bottlerocket,
-  instanceTypes: ["g5g.xlarge"],
+  instanceTypes: ["g4dn.xlarge"],
   nodeRole: role,
   gpu: true,
 });
