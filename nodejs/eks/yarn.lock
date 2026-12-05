@@ -1986,12 +1986,12 @@
   resolved "https://registry.yarnpkg.com/@protobufjs/utf8/-/utf8-1.1.2.tgz#78d476333d85d5b1c792e257bca74ba080da49a4"
   integrity sha512-b1UQwcEZ4yCnMCD8DAL1VlbvBJE9/IX4FTIp7BG1xYpf29SLazLSrqUkj4w7Y5y7cCVP6E5tcqqcI0xemPkHug==
 
-"@pulumi/aws@7.43.0":
-  version "7.43.0"
-  resolved "https://registry.yarnpkg.com/@pulumi/aws/-/aws-7.43.0.tgz#84e4d90e83ebf32e05c64a2bf15c51aeee86d1ae"
-  integrity sha512-UCZCrOBn1xVu5CSfd9I3FNZCPkdEcXaB6XNacTj0wVB9iPj8Ma6dLnbfLsUT2ceGsmSMrhwOMvnacOrrhG722A==
+"@pulumi/aws@7.55.0":
+  version "7.55.0"
+  resolved "https://registry.yarnpkg.com/@pulumi/aws/-/aws-7.55.0.tgz#9d9ac3118ff054fe92b56aeb5774a907915d9ea4"
+  integrity sha512-lrCwgPGi6o10FR70UZrtvAkqYi9mgoK72z77iStfntHK1V+MH+R3+ZhlWMjpriKwtRADlffUwnmp6bQsNpSa4w==
   dependencies:
-    "@pulumi/pulumi" "^3.142.0"
+    "@pulumi/pulumi" "^3.269.0"
     mime "^2.0.0"
 
 "@pulumi/kubernetes@4.19.0":
@@ -2003,7 +2003,7 @@
     glob "^10.3.10"
     shell-quote "^1.6.1"
 
-"@pulumi/pulumi@3.279.0", "@pulumi/pulumi@^3.136.0", "@pulumi/pulumi@^3.142.0":
+"@pulumi/pulumi@3.279.0", "@pulumi/pulumi@^3.136.0", "@pulumi/pulumi@^3.269.0":
   version "3.279.0"
   resolved "https://registry.yarnpkg.com/@pulumi/pulumi/-/pulumi-3.279.0.tgz#c4dbd0f547fa4dcbb838c461fcf490419a27465a"
   integrity sha512-KcUrOZUKIniGJd9vnJThDXSGW24HRW2AexquhXeJLdRNz+GXwB0C/C1wtSVh2Xzjiway1DFgkpjmWrgTQUiozQ==
