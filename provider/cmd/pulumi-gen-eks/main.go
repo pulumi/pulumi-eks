@@ -180,7 +180,7 @@ func bindSchema(pkgSpec schema.PackageSpec, version string) (*schema.Package, er
 	}
 	defer pluginHost.Close()
 
-	pluginContext, err := plugin.NewContext(ctx, sink, sink, pluginHost, nil, cwd, nil, false, nil)
+	pluginContext, err := plugin.NewContext(ctx, sink, sink, pluginHost, nil, cwd, nil, false, nil, nil)
 	if err != nil {
 		return nil, err
 	}
