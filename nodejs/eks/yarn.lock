@@ -2003,10 +2003,10 @@
     glob "^10.3.10"
     shell-quote "^1.6.1"
 
-"@pulumi/pulumi@3.279.0", "@pulumi/pulumi@^3.136.0", "@pulumi/pulumi@^3.142.0":
-  version "3.279.0"
-  resolved "https://registry.yarnpkg.com/@pulumi/pulumi/-/pulumi-3.279.0.tgz#c4dbd0f547fa4dcbb838c461fcf490419a27465a"
-  integrity sha512-KcUrOZUKIniGJd9vnJThDXSGW24HRW2AexquhXeJLdRNz+GXwB0C/C1wtSVh2Xzjiway1DFgkpjmWrgTQUiozQ==
+"@pulumi/pulumi@3.280.0", "@pulumi/pulumi@^3.136.0", "@pulumi/pulumi@^3.142.0":
+  version "3.280.0"
+  resolved "https://registry.yarnpkg.com/@pulumi/pulumi/-/pulumi-3.280.0.tgz#3ed3650b07ac76d4a56fec34388f0da96e2110d4"
+  integrity sha512-pbY/etNqDail4iyjhPZKQ/M+VWtnmVEugPbHHgik48OPk0wBo1TDe2H7DilykYfKsMvCd2l02s29xWu7/Bnrcw==
   dependencies:
     "@grpc/grpc-js" "^1.10.1"
     "@logdna/tail-file" "^2.0.6"
