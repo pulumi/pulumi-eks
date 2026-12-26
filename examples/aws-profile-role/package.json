@@ -6,8 +6,8 @@
     },
     "dependencies": {
         "@pulumi/aws": "7.58.0",
-        "@pulumi/awsx": "^3.0.0",
-        "@pulumi/kubernetes": "4.19.0",
+        "@pulumi/awsx": "3.17.0",
+        "@pulumi/kubernetes": "4.35.2",
         "@pulumi/eks": "latest"
     }
 }
