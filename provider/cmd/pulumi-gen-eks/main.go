@@ -2905,7 +2905,7 @@ func genNodejs(pkg *schema.Package, templateDir, outdir string) error {
 			}
 		}
 	}
-	files, err := nodejsgen.GeneratePackage(Tool, pkg, overlays, nil, false, nil)
+	files, err := nodejsgen.GeneratePackage(Tool, pkg, overlays, nil, false, nil, nil)
 	if err != nil {
 		return err
 	}
@@ -2923,7 +2923,7 @@ func genDotNet(pkg *schema.Package, outdir string) error {
 }
 
 func genGo(pkg *schema.Package, outdir string) error {
-	files, err := gogen.GeneratePackage(Tool, pkg, map[string]string{})
+	files, err := gogen.GeneratePackage(Tool, pkg, map[string]string{}, nil)
 	if err != nil {
 		return err
 	}
@@ -2932,7 +2932,7 @@ func genGo(pkg *schema.Package, outdir string) error {
 }
 
 func genPython(pkg *schema.Package, outdir string) error {
-	files, err := pygen.GeneratePackage(Tool, pkg, map[string][]byte{}, nil)
+	files, err := pygen.GeneratePackage(Tool, pkg, map[string][]byte{}, nil, nil)
 	if err != nil {
 		return err
 	}

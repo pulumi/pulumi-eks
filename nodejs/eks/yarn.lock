@@ -1986,12 +1986,12 @@
   resolved "https://registry.yarnpkg.com/@protobufjs/utf8/-/utf8-1.1.2.tgz#78d476333d85d5b1c792e257bca74ba080da49a4"
   integrity sha512-b1UQwcEZ4yCnMCD8DAL1VlbvBJE9/IX4FTIp7BG1xYpf29SLazLSrqUkj4w7Y5y7cCVP6E5tcqqcI0xemPkHug==
 
-"@pulumi/aws@7.43.0":
-  version "7.43.0"
-  resolved "https://registry.yarnpkg.com/@pulumi/aws/-/aws-7.43.0.tgz#84e4d90e83ebf32e05c64a2bf15c51aeee86d1ae"
-  integrity sha512-UCZCrOBn1xVu5CSfd9I3FNZCPkdEcXaB6XNacTj0wVB9iPj8Ma6dLnbfLsUT2ceGsmSMrhwOMvnacOrrhG722A==
+"@pulumi/aws@7.58.0":
+  version "7.58.0"
+  resolved "https://registry.yarnpkg.com/@pulumi/aws/-/aws-7.58.0.tgz#86ee774edeaa47cd1bc8801a9cbf6f9b3e8dddf7"
+  integrity sha512-1zfd3TlEs7c0iMCy51zpeGejYEmHKR6q9qWXwCitonNTU3xbqXs4F0NYpg0AYvMqLTZv5YkV80pgsDUZrOf/vw==
   dependencies:
-    "@pulumi/pulumi" "^3.142.0"
+    "@pulumi/pulumi" "^3.269.0"
     mime "^2.0.0"
 
 "@pulumi/kubernetes@4.19.0":
@@ -2003,10 +2003,10 @@
     glob "^10.3.10"
     shell-quote "^1.6.1"
 
-"@pulumi/pulumi@3.279.0", "@pulumi/pulumi@^3.136.0", "@pulumi/pulumi@^3.142.0":
-  version "3.279.0"
-  resolved "https://registry.yarnpkg.com/@pulumi/pulumi/-/pulumi-3.279.0.tgz#c4dbd0f547fa4dcbb838c461fcf490419a27465a"
-  integrity sha512-KcUrOZUKIniGJd9vnJThDXSGW24HRW2AexquhXeJLdRNz+GXwB0C/C1wtSVh2Xzjiway1DFgkpjmWrgTQUiozQ==
+"@pulumi/pulumi@3.283.0", "@pulumi/pulumi@^3.136.0", "@pulumi/pulumi@^3.269.0":
+  version "3.283.0"
+  resolved "https://registry.yarnpkg.com/@pulumi/pulumi/-/pulumi-3.283.0.tgz#ae6170c0447f2117fc6789261dc6d08a042c0a9d"
+  integrity sha512-AZZvc4MjSS2YoMpROdXl8nt5qYaFzZ39IMLMXMD5srLivckuS2LgQUIysgfqDs1t1scgtDRHGaAjLfvt3ZslXw==
   dependencies:
     "@grpc/grpc-js" "^1.10.1"
     "@logdna/tail-file" "^2.0.6"
@@ -4326,9 +4326,9 @@ semver@^6.3.1:
   integrity sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==
 
 semver@^7.3.5, semver@^7.3.7, semver@^7.5.0, semver@^7.5.2, semver@^7.5.3, semver@^7.5.4, semver@^7.7.2:
-  version "7.7.2"
-  resolved "https://registry.npmjs.org/semver/-/semver-7.7.2.tgz"
-  integrity sha512-RF0Fw+rO5AMf9MAyaRXI4AV0Ulj5lMHqVxxdSgiVbixSCXoEmmX/jk0CuJw4+3SqroYO9VoUh+HcuJivvtJemA==
+  version "7.8.6"
+  resolved "https://registry.yarnpkg.com/semver/-/semver-7.8.6.tgz#67c0cda133a3ceb6f70b803e67625bf969000424"
+  integrity sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==
 
 shebang-command@^2.0.0:
   version "2.0.0"

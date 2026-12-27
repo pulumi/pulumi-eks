@@ -4,8 +4,6 @@ name: run-acceptance-tests
 
 on:
   pull_request:
-    paths-ignore:
-    - CHANGELOG.md
   repository_dispatch:
     types:
     - run-acceptance-tests-command
@@ -38,9 +36,47 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  docs_only:
+    name: docs_only
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+      statuses: write
+    outputs:
+      only: ${{ steps.filter.outputs.code == 'false' }}
+    steps:
+    - id: filter
+      if: github.event_name == 'pull_request'
+      uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+      with:
+        # Every pattern is a negation, so a file counts as code only when it matches none of them.
+        # README.md always counts: the SDK packages ship it and CI checks its Configuration section.
+        # docs/ counts when CI regenerates it from the bridge (registryDocs).
+        predicate-quantifier: every
+        filters: |
+          code:
+            - '!CHANGELOG.md'
+            - '!CONTRIBUTING.md'
+            - '!CODE-OF-CONDUCT.md'
+            - '!AGENTS.md'
+            - '!CLAUDE.md'
+            - '!docs/**'
+    - name: Pass Sentinel for a documentation-only change
+      if: steps.filter.outputs.code == 'false' &&
+        github.event.pull_request.head.repo.full_name == github.repository
+      uses: guibranco/github-status-action-v2@77639353504055053524efa7a3719aaf0b731ce9 # v1.2.4
+      with:
+        authToken: ${{ secrets.GITHUB_TOKEN }}
+        context: Sentinel
+        state: success
+        description: Only documentation changed
+        sha: ${{ github.event.pull_request.head.sha }}
+
   prerequisites:
-    if: github.event_name == 'repository_dispatch' ||
-      github.event.pull_request.head.repo.full_name == github.repository
+    needs: docs_only
+    if: needs.docs_only.outputs.only == 'false' &&
+      (github.event_name == 'repository_dispatch' ||
+      github.event.pull_request.head.repo.full_name == github.repository)
     permissions:
       contents: read
       pull-requests: write
@@ -97,14 +133,14 @@ jobs:
         environment: github-secrets/${{ github.repository_owner }}-${{ github.event.repository.name }}
         export-environment-variables: "false"
         pulumi-access-token: ${{ steps.esc-auth.outputs.pulumi-access-token }}
-    - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+    - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
       id: app-auth
       with:
         app-id: ${{ steps.esc-secrets.outputs.PULUMI_PROVIDER_AUTOMATION_APP_ID }}
         private-key: ${{ steps.esc-secrets.outputs.PULUMI_PROVIDER_AUTOMATION_PRIVATE_KEY }}
         owner: ${{ github.repository_owner }}
     - name: Setup mise
-      uses: jdx/mise-action@8d3b0ba20a9cea7b883d922ea958553c941ab082
+      uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
       env:
         MISE_FETCH_REMOTE_VERSIONS_TIMEOUT: 30s
       with:
@@ -172,7 +208,7 @@ jobs:
         environment: github-secrets/${{ github.repository_owner }}-${{ github.event.repository.name }}
         export-environment-variables: "false"
         pulumi-access-token: ${{ steps.esc-auth.outputs.pulumi-access-token }}
-    - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+    - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
       id: app-auth
       with:
         app-id: ${{ steps.esc-secrets.outputs.PULUMI_PROVIDER_AUTOMATION_APP_ID }}
@@ -185,7 +221,7 @@ jobs:
           .pulumi/examples-cache
         key: ${{ runner.os }}-${{ hashFiles('provider/go.sum') }}
     - name: Setup mise
-      uses: jdx/mise-action@8d3b0ba20a9cea7b883d922ea958553c941ab082
+      uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
       env:
         MISE_FETCH_REMOTE_VERSIONS_TIMEOUT: 30s
       with:
@@ -301,8 +337,10 @@ jobs:
         repository: ${{ github.event.client_payload.github.payload.repository.full_name }}
         token: ${{ secrets.GITHUB_TOKEN }}
   lint:
-    if: github.event_name == 'repository_dispatch' ||
-      github.event.pull_request.head.repo.full_name == github.repository
+    needs: docs_only
+    if: needs.docs_only.outputs.only == 'false' &&
+      (github.event_name == 'repository_dispatch' ||
+      github.event.pull_request.head.repo.full_name == github.repository)
     name: lint
     uses: ./.github/workflows/lint.yml
     secrets: inherit
@@ -350,6 +388,8 @@ jobs:
       version: ${{ needs.prerequisites.outputs.version }}
 
   license_check:
+    needs: docs_only
+    if: needs.docs_only.outputs.only == 'false'
     name: License Check
     uses: ./.github/workflows/license.yml
     secrets: inherit
