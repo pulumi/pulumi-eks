@@ -19,7 +19,7 @@ import javax.annotation.Nullable;
 
 public final class CoreDnsAddonOptionsArgs extends com.pulumi.resources.ResourceArgs {
 
-    public static final CoreDnsAddonOptionsArgs Empty = new CoreDnsAddonOptionsArgs();
+    public static final CoreDnsAddonOptionsArgs Empty = builder().build();
 
     /**
      * Custom configuration values for the coredns addon. This object must match the schema derived from [describe-addon-configuration](https://docs.aws.amazon.com/cli/latest/reference/eks/describe-addon-configuration.html).

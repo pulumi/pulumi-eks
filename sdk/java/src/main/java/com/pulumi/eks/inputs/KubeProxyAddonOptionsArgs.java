@@ -19,7 +19,7 @@ import javax.annotation.Nullable;
 
 public final class KubeProxyAddonOptionsArgs extends com.pulumi.resources.ResourceArgs {
 
-    public static final KubeProxyAddonOptionsArgs Empty = new KubeProxyAddonOptionsArgs();
+    public static final KubeProxyAddonOptionsArgs Empty = builder().build();
 
     /**
      * Custom configuration values for the kube-proxy addon. This object must match the schema derived from [describe-addon-configuration](https://docs.aws.amazon.com/cli/latest/reference/eks/describe-addon-configuration.html).
