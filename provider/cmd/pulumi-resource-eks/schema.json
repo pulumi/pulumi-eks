@@ -1382,10 +1382,22 @@
                     "description": "The IP family used to assign Kubernetes pod and service addresses. Valid values are `ipv4` (default) and `ipv6`.\nYou can only specify an IP family when you create a cluster, changing this value will force a new cluster to be created.",
                     "replaceOnChanges": true
                 },
+                "kubeApiServerConfig": {
+                    "$ref": "/aws/v7.58.0/schema.json#/types/aws:eks%2FClusterKubeApiServerConfig:ClusterKubeApiServerConfig",
+                    "description": "Advanced configuration for the cluster's Kubernetes API server. Requires Kubernetes version 1.31 or later.\n\nFor more information, see: https://docs.aws.amazon.com/eks/latest/userguide/control-plane-configuration.html"
+                },
+                "kubeControllerManagerConfig": {
+                    "$ref": "/aws/v7.58.0/schema.json#/types/aws:eks%2FClusterKubeControllerManagerConfig:ClusterKubeControllerManagerConfig",
+                    "description": "Advanced configuration for the cluster's Kubernetes controller manager. Requires Kubernetes version 1.31 or later, and a cluster using EKS Provisioned Control Plane.\n\nFor more information, see: https://docs.aws.amazon.com/eks/latest/userguide/control-plane-configuration.html"
+                },
                 "kubeProxyAddonOptions": {
                     "$ref": "#/types/eks:index:KubeProxyAddonOptions",
                     "plain": true,
                     "description": "Options for managing the `kube-proxy` addon."
+                },
+                "kubeSchedulerConfig": {
+                    "$ref": "/aws/v7.58.0/schema.json#/types/aws:eks%2FClusterKubeSchedulerConfig:ClusterKubeSchedulerConfig",
+                    "description": "Advanced configuration for the cluster's Kubernetes scheduler. Requires Kubernetes version 1.31 or later.\n\nFor more information, see: https://docs.aws.amazon.com/eks/latest/userguide/control-plane-configuration.html"
                 },
                 "kubernetesServiceIpAddressRange": {
                     "type": "string",
