@@ -9,8 +9,8 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/ec2 v1.201.1
 	github.com/aws/aws-sdk-go-v2/service/eks v1.57.0
 	github.com/pulumi/providertest v0.6.0
-	github.com/pulumi/pulumi/pkg/v3 v3.283.0
-	github.com/pulumi/pulumi/sdk/v3 v3.283.0
+	github.com/pulumi/pulumi/pkg/v3 v3.284.0
+	github.com/pulumi/pulumi/sdk/v3 v3.284.0
 	github.com/stretchr/testify v1.12.1
 	golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4
 	golang.org/x/mod v0.42.0

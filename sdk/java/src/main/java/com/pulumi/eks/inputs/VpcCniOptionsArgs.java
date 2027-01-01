@@ -24,7 +24,7 @@ import javax.annotation.Nullable;
  */
 public final class VpcCniOptionsArgs extends com.pulumi.resources.ResourceArgs {
 
-    public static final VpcCniOptionsArgs Empty = new VpcCniOptionsArgs();
+    public static final VpcCniOptionsArgs Empty = builder().build();
 
     /**
      * The version of the addon to use. If not specified, the latest version of the addon for the cluster&#39;s Kubernetes version will be used.

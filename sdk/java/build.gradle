@@ -12,7 +12,7 @@ group = "com.pulumi"
 
 def resolvedVersion = System.getenv("PACKAGE_VERSION") ?:
     (project.version == "unspecified"
-         ? "4.0.0-alpha.0+dev"
+         ? "4.9.0-alpha.1798675770+8cb3b65"
          : project.version)
 
 def signingKey = System.getenv("SIGNING_KEY")
